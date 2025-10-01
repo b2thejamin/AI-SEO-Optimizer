@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI SEO Optimizer - Generate YouTube SEO Content</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎥 AI SEO Optimizer</h1>
+            <p class="subtitle">Generate optimized video titles, descriptions, and keywords using AI</p>
+        </header>
+
+        {% if error %}
+        <div class="error-message">
+            <strong>⚠️ Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+
+        <main>
+            <div class="form-container">
+                <form method="post" action="/generate" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="video_title">
+                            <span class="label-icon">📝</span>
+                            Video Title or Topic
+                        </label>
+                        <input 
+                            type="text" 
+                            id="video_title" 
+                            name="video_title" 
+                            placeholder="Enter your video title or topic (e.g., 'How to Learn Python')"
+                            class="form-input"
+                        >
+                        <small class="form-hint">Enter the main topic or title of your video</small>
+                    </div>
+
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transcript_file">
+                            <span class="label-icon">📄</span>
+                            Upload Video Transcript
+                        </label>
+                        <input 
+                            type="file" 
+                            id="transcript_file" 
+                            name="transcript_file" 
+                            accept=".txt"
+                            class="form-input file-input"
+                        >
+                        <small class="form-hint">Upload a .txt file containing your video transcript</small>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        ✨ Generate SEO Content
+                    </button>
+                </form>
+            </div>
+
+            <div class="features">
+                <h2>What You'll Get:</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>5 Optimized Titles</h3>
+                        <p>AI-generated titles that grab attention and rank better</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>SEO-Rich Description</h3>
+                        <p>Keyword-optimized description that drives engagement</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔑</div>
+                        <h3>Trending Keywords</h3>
+                        <p>10-20 researched keywords from YouTube & Google Trends</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">#️⃣</div>
+                        <h3>Hashtags</h3>
+                        <p>Relevant hashtags to increase discoverability</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by OpenAI GPT, YouTube Data API & Google Trends</p>
+        </footer>
+    </div>
+</body>
+</html>

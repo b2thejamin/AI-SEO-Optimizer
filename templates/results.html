@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO Results - AI SEO Optimizer</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎥 AI SEO Optimizer</h1>
+            <p class="subtitle">Your SEO content is ready!</p>
+        </header>
+
+        <main>
+            <div class="results-header">
+                <h2>Original Title:</h2>
+                <p class="original-title">{{ original_title }}</p>
+                
+                <a href="/download/{{ download_filename }}" class="btn-download" download>
+                    📥 Download SEO Package (.txt)
+                </a>
+            </div>
+
+            <div class="results-section">
+                <h2>
+                    <span class="section-icon">🎯</span>
+                    Optimized Video Titles
+                </h2>
+                <div class="titles-list">
+                    {% for title in titles %}
+                    <div class="title-card">
+                        <span class="title-number">{{ loop.index }}</span>
+                        <p>{{ title }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="results-section">
+                <h2>
+                    <span class="section-icon">📊</span>
+                    SEO-Rich Description
+                </h2>
+                <div class="description-box">
+                    <p>{{ description }}</p>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <h2>
+                    <span class="section-icon">🔑</span>
+                    Keywords/Tags
+                </h2>
+                <div class="tags-container">
+                    {% for keyword in keywords %}
+                    <span class="tag">{{ keyword }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="results-section">
+                <h2>
+                    <span class="section-icon">#️⃣</span>
+                    Hashtags
+                </h2>
+                <div class="tags-container">
+                    {% for hashtag in hashtags %}
+                    <span class="hashtag">{{ hashtag }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <a href="/" class="btn-secondary">
+                    ← Generate Another
+                </a>
+                <a href="/download/{{ download_filename }}" class="btn-primary" download>
+                    📥 Download Package
+                </a>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by OpenAI GPT, YouTube Data API & Google Trends</p>
+        </footer>
+    </div>
+
+    <script>
+        // Copy functionality
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Copied to clipboard!');
+            });
+        }
+    </script>
+</body>
+</html>
